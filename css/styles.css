@@ -3,7 +3,7 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; }
 #map { position: absolute; top: 0; bottom: 0; left: 0; right: 0; }
 .leaflet-container { font-size: 1rem; }
 
-/* Soft two-tone cluster badges (color = highest hazard among the clustered sites) */
+/* Soft two-tone cluster badges (color = gradational mix of clustered site hazards) */
 .risk-cluster { background: transparent; border: none; }
 .risk-cluster-outer {
   width: 40px; height: 40px; border-radius: 50%;
@@ -44,3 +44,81 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; }
   border: 1px solid #333; display: inline-block; margin-right: 8px;
 }
 .info.legend b { font-size: 13px; }
+.info.legend .legend-note {
+  margin-top: 6px; padding-top: 4px; border-top: 1px solid #ddd;
+  font-size: 11px; color: #555;
+}
+
+/* Scale bar */
+.leaflet-control-scale {
+  background: rgba(255,255,255,0.75);
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+/* Zoom slider (vertical track with draggable knob; replaces the +/- buttons) */
+.zoom-slider {
+  background: rgba(255,255,255,0.92);
+  border-radius: 6px;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.35);
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 8px 10px;
+  display: flex; flex-direction: column; align-items: center;
+  user-select: none;
+}
+.zoom-slider-cap {
+  font-size: 12px; font-weight: bold; color: #777; line-height: 1;
+  margin: 1px 0;
+}
+.zoom-slider-label {
+  font-size: 11px; font-weight: bold; color: #333; margin-top: 4px; line-height: 1;
+}
+.zoom-slider-track {
+  position: relative;
+  width: 26px; height: 160px;
+  cursor: pointer;
+  touch-action: none;
+  margin: 2px 0;
+}
+.zoom-slider-track::before {
+  content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 4px; margin-left: -2px;
+  background: #b8b8b8; border-radius: 2px;
+}
+.zoom-slider-knob {
+  position: absolute; left: 50%;
+  width: 18px; height: 11px;
+  margin-left: -9px; margin-top: -6px;
+  background: #fff;
+  border: 2px solid #666;
+  border-radius: 3px;
+  pointer-events: none;   /* the track handles all input */
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* North arrow (circular compass badge, red/dark split needle) */
+.north-arrow {
+  background: rgba(255,255,255,0.92);
+  border: 1px solid #999;
+  border-radius: 50%;
+  width: 52px; height: 52px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.35);
+  font-family: Arial, Helvetica, sans-serif;
+  cursor: default;
+  user-select: none;
+}
+.north-arrow .north-n {
+  font-size: 12px; font-weight: bold; color: #333; line-height: 1; margin-bottom: 2px;
+}
+.north-arrow .north-pointer { position: relative; width: 14px; height: 20px; }
+.north-arrow .north-pointer::before {
+  content: ''; position: absolute; left: 0; top: 0; width: 0; height: 0;
+  border-left: 7px solid transparent; border-right: 0 solid transparent;
+  border-bottom: 20px solid #d64541;
+}
+.north-arrow .north-pointer::after {
+  content: ''; position: absolute; right: 0; top: 0; width: 0; height: 0;
+  border-right: 7px solid transparent; border-left: 0 solid transparent;
+  border-bottom: 20px solid #666;
+}
